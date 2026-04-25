@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" href="Images/favicon.ico">
+    <!-- ------------------------------------------------ -->
+    <!-- page setup -->
+    <!-- ------------------------------------------------ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic</title>
+
+    <!-- css -->
+    <link rel="stylesheet" href="CSS/base.css">
+    <link rel="stylesheet" href="CSS/classic.css">
+
+    <!-- js -->
+    <script src="JS/site.js"></script>
+    <script src="JS/classic.js"></script>
+</head>
+<body>
+
+    <!-- ------------------------------------------------ -->
+    <!-- navigation -->
+    <!-- ------------------------------------------------ -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </nav>
+
+    <!-- ------------------------------------------------ -->
+    <!-- game title -->
+    <!-- ------------------------------------------------ -->
+    <h1>Targets</h1>
+
+    <!-- ------------------------------------------------ -->
+    <!-- game controls -->
+    <!-- ------------------------------------------------ -->
+    <p>
+        <!-- all the options are in here -->
+        Target Size:
+        <select id="difficulty" onchange="updateGameSettings()">
+            <option value="large">Large</option>
+            <option value="medium" selected>Medium</option>
+            <option value="small">Small</option>
+            <option value="pixel-perfect">Pixel-Perfect</option>
+        </select>
+
+        Field Size:
+        <select id="field" onchange="updateGameSettings()">
+            <option value="small">Small</option>
+            <option value="medium" selected>Medium</option>
+            <option value="large">Large</option>
+        </select>
+
+        Timer:
+        <select id="timer" onchange="updateGameSettings()">
+            <option value="10" selected>10s</option>
+            <option value="30">30s</option>
+            <option value="60">60s</option>
+        </select>
+    </p>
+
+    <!-- ------------------------------------------------ -->
+    <!-- score display -->
+    <!-- ------------------------------------------------ -->
+    <p>Score: <span id="score">0</span> | Time: <span id="time">10</span></p>
+
+    <!-- ------------------------------------------------ -->
+    <!-- start button -->
+    <!-- ------------------------------------------------ -->
+    <button onclick="startGame()">Start Game</button>
+
+    <!-- ------------------------------------------------ -->
+    <!-- game area -->
+    <!-- ------------------------------------------------ -->
+    <div id="gameArea" style="width:500px;height:300px;"></div>
+
+</body>
+</html>

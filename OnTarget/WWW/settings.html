@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" href="Images/favicon.ico">
+    <!-- ------------------------------------------------ -->
+    <!-- page setup -->
+    <!-- ------------------------------------------------ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+
+    <!-- css -->
+    <link rel="stylesheet" href="CSS/base.css">
+    <link rel="stylesheet" href="CSS/settings.css">
+
+    <!-- js -->
+    <script src="JS/site.js"></script>
+</head>
+<body>
+
+    <!-- ------------------------------------------------ -->
+    <!-- navigation -->
+    <!-- ------------------------------------------------ -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </nav>
+
+    <!-- ------------------------------------------------ -->
+    <!-- settings content -->
+    <!-- ------------------------------------------------ -->
+    <h1>Settings</h1>
+
+    <div class="settings-container">
+
+        <!-- site settings -->
+        <div class="settings-category">
+            <h2>Site</h2>
+
+            <div class="setting-row">
+                <label>Background Color:</label>
+                <input id="bgColor" type="text" value="#" maxlength="7">
+            </div>
+
+            <div class="setting-row">
+                <label>Text Color:</label>
+                <input id="textColor" type="text" value="#" maxlength="7">
+            </div>
+
+            <div class="setting-row">
+                <label>Dark Mode:</label>
+                <input id="darkMode" type="checkbox">
+            </div>
+        </div>
+
+        <!-- target settings -->
+        <div class="settings-category">
+            <h2>Targets</h2>
+
+            <div class="setting-row">
+                <label>Target Color:</label>
+                <input id="squareColor" type="text" value="#" maxlength="7">
+            </div>
+
+            <div class="setting-row">
+                <label>Border Color:</label>
+                <input id="borderColor" type="text" value="#" maxlength="7">
+            </div>
+
+            <div class="setting-row">
+                <label>Cursor Color:</label>
+                <input id="cursorColor" type="text" value="#" maxlength="7">
+            </div>
+
+            <div class="setting-row">
+                <label>Hit Sound:</label>
+                <select id="hitSound">
+                    <option value="1">1.ogg</option>
+                    <option value="2">2.ogg</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <label>Volume:</label>
+                <input id="hitVolume" type="range" min="0" max="100" value="100">
+            </div>
+        </div>
+
+        <!-- save button -->
+        <button onclick="saveSettings()">Save Settings</button>
+
+    </div>
+
+</body>
+</html>

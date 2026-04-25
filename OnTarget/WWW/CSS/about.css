@@ -1,0 +1,98 @@
+/* ------------------------------------------------ */
+/* about page layout */
+/* ------------------------------------------------ */
+
+.about-container {
+    width: 80%;
+    margin: 30px auto;
+}
+
+.developer-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: var(--surface-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.developer-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* ------------------------------------------------ */
+/* references section */
+/* ------------------------------------------------ */
+
+.references-card {
+    width: 60%;
+    margin: 40px auto;
+    background: var(--surface-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    text-align: left;
+}
+
+.references-card ul {
+    padding-left: 20px;
+}
+
+.references-card li {
+    margin-bottom: 10px;
+}
+
+.contact-card {
+    width: 60%;
+    margin: 40px auto;
+    background: var(--surface-bg);
+    color: var(--surface-text);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    text-align: left;
+}
+
+#contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#contactForm textarea {
+    min-height: 100px;
+    resize: vertical;
+    font: inherit;
+    border: 1px solid var(--border-color);
+    background: var(--field-bg);
+    color: var(--field-text);
+    padding: 6px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .contact-card {
+        width: 90%;
+    }
+}
+
+/* ------------------------------------------------ */
+/* mobile */
+/* ------------------------------------------------ */
+
+@media (max-width: 600px) {
+    .developer-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .developer-photo {
+        width: 140px;
+        height: 140px;
+    }
+}

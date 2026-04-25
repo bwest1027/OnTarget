@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" href="Images/favicon.ico">
+    <!-- ------------------------------------------------ -->
+    <!-- page setup -->
+    <!-- ------------------------------------------------ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+
+    <!-- css -->
+    <link rel="stylesheet" href="CSS/base.css">
+    <link rel="stylesheet" href="CSS/about.css">
+
+    <!-- js -->
+    <script src="JS/site.js"></script>
+</head>
+
+<body>
+
+    <!-- ------------------------------------------------ -->
+    <!-- navigation -->
+    <!-- ------------------------------------------------ -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </nav>
+
+    <!-- ------------------------------------------------ -->
+    <!-- page title -->
+    <!-- ------------------------------------------------ -->
+    <h1>About Us</h1>
+
+    <!-- ------------------------------------------------ -->
+    <!-- developer cards -->
+    <!-- ------------------------------------------------ -->
+    <div class="about-container">
+
+        <!-- brennen -->
+        <div class="developer-card">
+            <img src="Images/brennen.jpg" class="developer-photo">
+            <div class="developer-info">
+                <h2>Brennen West</h2>
+                <p>
+                    I am Brennen West! I'm a freshman game design student at Purdue University! I suggested that we develop an aim training platform because it's related to games and I like making games, duh. I also really enjoy playing them! My favorite is Hollow Knight, but I mostly play a game called Geometry Dash, and I upload my completions to the Leaderboard and YouTube under the name "creo." Here is my 
+                    <a href="https://www.youtube.com/@zCreo" target="_blank">YouTube</a> 
+                    and here is my 
+                    <a href="https://aredl.net/profile/user/stormingsummit" target="_blank">Leaderboard Profile</a>.
+                </p>
+            </div>
+        </div>
+
+        <!-- eli -->
+        <div class="developer-card">
+            <img src="Images/eli.png" class="developer-photo">
+            <div class="developer-info">
+                <h2>Eli Greene</h2>
+                <p>I like Celeste.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ------------------------------------------------ -->
+    <!-- contact form -->
+    <!-- ------------------------------------------------ -->
+    <div class="contact-card">
+        <h2>Contact Us</h2>
+
+        <form id="contactForm">
+            <label for="name">Name:</label>
+            <input id="name" name="name" type="text" required>
+
+            <label for="email">Email:</label>
+            <input id="email" name="email" type="email" required>
+
+            <label for="reason">Reason:</label>
+            <select id="reason" name="reason" required>
+                <option value="">Choose one</option>
+                <option value="bug">Bug Report</option>
+                <option value="suggestion">Suggestion</option>
+                <option value="question">Question</option>
+            </select>
+
+            <label for="rating">Site Rating:</label>
+            <input id="rating" name="rating" type="number" min="1" max="10" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <button type="submit">Submit</button>
+
+            <!-- form status thing  -->
+            <p id="formStatus"></p>
+        </form>
+    </div>
+
+    <!-- ------------------------------------------------ -->
+    <!-- form script -->
+    <!-- ------------------------------------------------ -->
+    <script>
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        // get form data
+        const form = e.target;
+        const data = new FormData(form);
+
+        // send to php
+        fetch("contact.php", {
+            method: "POST",
+            body: data
+        })
+        .then(res => res.text())
+        .then(() => {
+            document.getElementById("formStatus").innerText = "Message sent!";
+            form.reset();
+        })
+        .catch(() => {
+            document.getElementById("formStatus").innerText = "Something went wrong.";
+        });
+    });
+    </script>
+
+</body>
+</html>

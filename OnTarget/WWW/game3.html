@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="icon" href="Images/favicon.ico">
+    <!--- IM DONE COMMENTING MY HTML BRO I DONT WANNA TYPE 5 CHARACTERS EVERY TIME WHO THOUGHT THIS WAS GOOD --->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking</title>
+
+    <link rel="stylesheet" href="CSS/base.css">
+    <link rel="stylesheet" href="CSS/tracking.css">
+
+    <script src="JS/site.js"></script>
+    <script src="JS/tracking.js"></script>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </nav>
+
+    <h1>Tracking</h1>
+
+    <p>
+        Target Size:
+        <select id="trackingSize" onchange="updateTrackingSettings()">
+            <option value="large">Large</option>
+            <option value="medium" selected>Medium</option>
+            <option value="small">Small</option>
+            <option value="pixel-perfect">Pixel-Perfect</option>
+        </select>
+
+        Field Size:
+        <select id="trackingField" onchange="updateTrackingSettings()">
+            <option value="small">Small</option>
+            <option value="medium" selected>Medium</option>
+            <option value="large">Large</option>
+        </select>
+
+        Timer:
+        <select id="trackingTimerSelect" onchange="updateTrackingSettings()">
+            <option value="10">10s</option>
+            <option value="30" selected>30s</option>
+            <option value="60">60s</option>
+        </select>
+    </p>
+
+    <p>Score: <span id="trackingScore">0</span> | Time: <span id="trackingTime">30</span></p>
+
+    <button onclick="startTrackingGame()">Start Game</button>
+
+    <div id="trackingArea">
+        <div id="trackingTarget"></div>
+    </div>
+
+</body>
+</html>
